@@ -1,0 +1,84 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct no{
+    int chave;
+    struct no* prox;
+}No;
+
+typedef struct Lista{
+    No* cabeca;
+}Lista;
+
+Lista* crialista(){
+    Lista* lista = (Lista*)malloc(sizeof(Lista));
+    lista->cabeca = NULL;
+    return lista;
+}
+
+void insere(Lista* l, int x, int i){
+    No* novo = (No*) malloc(sizeof(No));
+    novo->chave = x;
+    if(i==0){
+        novo->prox = l->cabeca;
+        l->cabeca = novo;
+    }
+    else{
+        int j = 1;
+        No* anterior = l->cabeca;
+        while(anterior != NULL && j<i){
+            anterior = anterior->prox;
+            j++;
+        }
+        if(anterior!=NULL){
+            novo->prox = anterior->prox;
+            anterior->prox = novo;
+        }
+    }
+}
+
+void remove(Lista* l, int i){
+    int j = 0;
+    No* atual = l->cabeca;
+    No* anterior = NULL;
+    while(atual != NULL && j!=i){
+        anterior = atual;
+        atual = atual->prox;
+        j++;
+    }
+    if(atual == NULL){
+        printf("faio");
+    }
+    else if(anterior == NULL){
+        l->cabeca = atual->prox;
+    }
+    else{
+        anterior->prox = atual->prox;
+    }
+    free(atual);
+}
+
+No* acessa(Lista*l, int i){
+    No* no = l->cabeca;
+    int j = 0;
+    while(no!=NULL && j!= i){
+        no = no->prox;
+        j++;
+    }
+    return no;
+}
+
+No* busca(Lista *l, int x){
+    No* no = l->cabeca;
+    while(no!=NULL && no->chave != x){
+        no = no->prox;
+    }
+    return no;
+}
+
+void insereInicio(Lista* l, int valor){
+    No* novo = (No*)malloc(sizeof(No));
+    novo->chave = valor;
+    novo->prox = l->cabeca;
+    l->cabeca = novo;
+}
